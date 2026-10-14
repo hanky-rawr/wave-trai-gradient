@@ -1,0 +1,168 @@
+{
+	"geode": "5.10.1",
+	"gd": {
+		"win": "2.2081",
+		"android": "2.2081",
+		"mac": "2.2081",
+		"ios": "2.2081"
+	},
+	"version": "v1.0.0",
+	"id": "hank.wave-trail-gradient",
+	"name": "Wave Trail Gradient",
+	"developer": "Hank",
+	"description": "Personaliza el degradado de la estela Wave de Geometry Dash. Permite elegir sus colores inicial y final, configurar colores independientes para el jugador 2, activar el aspecto sólido y añadir un Glow configurable detrás de la estela.",
+	"resources": {
+		"sprites": [
+			"resources/buttons/wave-trail.png"
+		]
+	},
+	"settings": {
+		"settings-section": {
+			"name": "Ajustes",
+			"type": "title"
+		},
+		"gradient-enabled": {
+			"name": "Degradado de la estela",
+			"description": "Activa o desactiva el degradado personalizado de la estela Wave.",
+			"type": "bool",
+			"default": true
+		},
+		"solid-wave": {
+			"name": "Estela Wave solida",
+			"description": "Cambia la mezcla aditiva habitual por una mezcla alfa estándar para dar a la estela un aspecto sólido.",
+			"type": "bool",
+			"default": false
+		},
+		"trail-end-adjustment": {
+			"name": "Ajuste del extremo junto al jugador",
+			"description": "Ajusta dónde termina la estela cerca del jugador. Los valores negativos la recortan y los positivos la prolongan. Se aplica al degradado y al Glow.",
+			"type": "float",
+			"default": 0.0,
+			"min": -20.0,
+			"max": 20.0,
+			"control": {
+				"slider": true,
+				"slider-step": 1.0,
+				"arrows": false,
+				"big-arrows": false,
+				"input": false
+			},
+			"enable-if": "gradient-enabled"
+		},
+		"trail-thickness": {
+			"name": "Grosor global de la estela",
+			"description": "Ajusta el grosor del degradado y del Glow. Los valores bajos afinan ambas pasadas y los altos las ensanchan.",
+			"type": "float",
+			"default": 1.0,
+			"min": 0.25,
+			"max": 2.5,
+			"control": {
+				"slider": true,
+				"slider-step": 0.05,
+				"arrows": false,
+				"big-arrows": false,
+				"input": false
+			},
+			"enable-if": "gradient-enabled"
+		},
+		"glow-section": {
+			"name": "Glow",
+			"type": "title"
+		},
+		"glow-enabled": {
+			"name": "Activar Glow",
+			"description": "Dibuja una pasada de color uniforme y más ancha detrás del degradado de la estela.",
+			"type": "bool",
+			"default": false
+		},
+		"glow-color": {
+			"name": "Color del Glow",
+			"description": "Color uniforme del Glow del jugador 1.",
+			"type": "rgb",
+			"default": "#ff0000",
+			"enable-if": "glow-enabled"
+		},
+		"glow-thickness": {
+			"name": "Grosor del Glow",
+			"description": "Multiplica el grosor global solo para el Glow. En 1,0 coincide con el grosor del degradado; por encima de 1,0 el Glow es más ancho.",
+			"type": "float",
+			"default": 1.3,
+			"min": 1.0,
+			"max": 2.5,
+			"control": {
+				"slider": true,
+				"slider-step": 0.05
+			},
+			"enable-if": "glow-enabled"
+		},
+		"p1-colors-section": {
+			"name": "Color P1",
+			"type": "title"
+		},
+		"p1-use-player-colors": {
+			"name": "Usar color P1",
+			"description": "Usa automáticamente el color primario del icono para el inicio de la estela y el secundario para su parte más antigua. Los selectores personalizados se desactivan mientras esta opción esté activa.",
+			"type": "bool",
+			"default": false
+		},
+		"start-color": {
+			"name": "Color inicial de la estela",
+			"description": "Color de la parte más reciente de la estela, cerca del jugador.",
+			"type": "rgb",
+			"default": "#ff0000",
+			"enable-if": "!p1-use-player-colors"
+		},
+		"end-color": {
+			"name": "Color final de la estela",
+			"description": "Color de la parte más antigua de la estela, más alejada del jugador.",
+			"type": "rgb",
+			"default": "#ffff00",
+			"enable-if": "!p1-use-player-colors"
+		},
+		"p2-colors-section": {
+			"name": "Color P2",
+			"type": "title"
+		},
+		"p2-colors-enabled": {
+			"name": "Usar colores independientes para el jugador 2",
+			"description": "Al desactivarlo, el jugador 2 usa el degradado del jugador 1. Actívalo para personalizar sus colores por separado.",
+			"type": "bool",
+			"default": false
+		},
+		"p2-use-player-colors": {
+			"name": "Usar color P2",
+			"description": "Usa automáticamente los colores del icono en orden invertido para el jugador 2: secundario al inicio y primario en la parte más antigua. Los selectores personalizados se desactivan mientras esta opción esté activa.",
+			"type": "bool",
+			"default": false,
+			"enable-if": "p2-colors-enabled"
+		},
+		"p2-start-color": {
+			"name": "Color inicial de la estela",
+			"description": "Color de la parte más reciente de la estela del jugador 2, cerca del jugador.",
+			"type": "rgb",
+			"default": "#ff0000",
+			"enable-if": "p2-colors-enabled && !p2-use-player-colors"
+		},
+		"p2-end-color": {
+			"name": "Color final de la estela",
+			"description": "Color de la parte más antigua de la estela del jugador 2, más alejada del jugador.",
+			"type": "rgb",
+			"default": "#ffff00",
+			"enable-if": "p2-colors-enabled && !p2-use-player-colors"
+		},
+		"p2-glow-color-enabled": {
+			"name": "Usar un color de Glow independiente para el jugador 2",
+			"description": "Actívalo para elegir un color de Glow distinto para el jugador 2.",
+			"type": "bool",
+			"default": false,
+			"enable-if": "glow-enabled"
+		},
+		"p2-glow-color": {
+			"name": "Color del Glow",
+			"description": "Color uniforme del Glow del jugador 2.",
+			"type": "rgb",
+			"default": "#ff0000",
+			"enable-if": "glow-enabled && p2-glow-color-enabled"
+		}
+	}
+}

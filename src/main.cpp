@@ -10,6 +10,16 @@
 
 using namespace geode::prelude;
 
+static CCPoint calculateQuadCornerOffset(CCPoint start, CCPoint end, float width) {
+    if (width < 1.0f) {
+        return CCPointZero;
+    }
+
+    const float angle = std::atan2(end.y - start.y, end.x - start.x) + 1.57079632679f;
+    const float halfWidth = width * 0.5f;
+    return {std::cos(angle) * halfWidth, std::sin(angle) * halfWidth};
+}
+
 class $modify(WaveTrailPlayerObject, PlayerObject) {
     struct Fields {
         bool m_lastStreakBlend = true;
@@ -186,7 +196,7 @@ class $modify(HardStreak) {
                 const float width = baseWidth * globalThickness
                     * (isGlowPass ? glowThickness : 1.0f)
                     * m_waveSize * m_pulseSize;
-                const CCPoint cornerOffset = quadCornerOffset(current, next, width);
+                const CCPoint cornerOffset = calculateQuadCornerOffset(current, next, width);
                 const float absCornerX = std::fabs(cornerOffset.x);
                 const double tangent = std::tanh(std::asinh(absCornerX / (width * 0.5)));
                 const float offset = std::fabs(static_cast<float>(tangent) * absCornerX);
